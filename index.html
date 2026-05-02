@@ -59,10 +59,18 @@
         }
 
         .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
             font-weight: 700;
             font-size: 1.1rem;
             color: var(--primary-blue);
             letter-spacing: 0.03em;
+        }
+
+        .logo img {
+            height: 40px;
+            width: auto;
         }
 
         .logo span {
@@ -108,41 +116,42 @@
         }
 
         .hero {
-            background: linear-gradient(120deg, #0b6bbf 0%, #1f9d55 80%);
-            color: #fff;
+            background: #ffffff;
+            color: var(--text-dark);
             padding: 3.5rem 0 3rem;
         }
 
-        .hero-grid {
-            display: grid;
-            grid-template-columns: 1.3fr 1fr;
-            gap: 2.5rem;
-            align-items: center;
+        .hero-content {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
         }
 
         .hero h1 {
             font-size: 2.2rem;
             margin-bottom: 0.5rem;
+            color: var(--primary-blue);
         }
 
         .hero h2 {
             font-size: 1.2rem;
             font-weight: 400;
-            opacity: 0.95;
+            color: var(--primary-green);
             margin-bottom: 1.2rem;
         }
 
         .hero p {
-            font-size: 0.98rem;
-            max-width: 540px;
-            margin-bottom: 1.5rem;
+            font-size: 1rem;
+            max-width: 600px;
+            margin: 0 auto 1.5rem;
         }
 
         .hero-buttons {
             display: flex;
             flex-wrap: wrap;
+            justify-content: center;
             gap: 0.75rem;
-            margin-bottom: 1.5rem;
+            margin-bottom: 1.8rem;
         }
 
         .btn {
@@ -178,10 +187,49 @@
         }
 
         .hero-info {
-            display: flex;
-            gap: 1.5rem;
-            font-size: 0.85rem;
-            opacity: 0.9;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+            font-size: 0.88rem;
+            margin-top: 1rem;
+        }
+
+        .hero-info > div {
+            background: var(--light-bg);
+            border-radius: 8px;
+            padding: 1rem;
+            border: 1px solid #e0e6ef;
+        }
+
+        .home-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+            margin-top: 2rem;
+        }
+
+        .home-tab {
+            background: var(--light-bg);
+            border-radius: 10px;
+            padding: 1.3rem;
+            border: 1px solid #e0e6ef;
+            text-align: left;
+        }
+
+        .home-tab h3 {
+            font-size: 1.05rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-blue);
+        }
+
+        .home-tab ul {
+            margin-left: 1rem;
+            list-style: disc;
+            font-size: 0.9rem;
+        }
+
+        .home-tab li {
+            margin-bottom: 0.3rem;
         }
 
         .hero-card {
@@ -203,7 +251,8 @@
 
         .badge {
             display: inline-block;
-            background: rgba(255,255,255,0.12);
+            background: #e4f0ff;
+            color: var(--primary-blue);
             padding: 0.15rem 0.5rem;
             border-radius: 999px;
             font-size: 0.7rem;
@@ -474,7 +523,6 @@
 
         /* Responsive */
         @media (max-width: 900px) {
-            .hero-grid,
             .about-grid,
             .subjects-list,
             .flex-2,
@@ -491,7 +539,11 @@
             }
 
             .hero-info {
-                flex-direction: column;
+                grid-template-columns: 1fr;
+            }
+
+            .home-tabs {
+                grid-template-columns: 1fr;
             }
 
             .grid-3 {
@@ -554,7 +606,7 @@
 
 <header>
     <div class="container nav">
-        <div class="logo">CEM <span>ONCAD</span></div>
+        <div class="logo"><img src="logo cem.png" alt="Logo CEM ONCAD"> CEM <span>ONCAD</span></div>
         <nav>
             <ul id="nav-links">
                 <li><a href="#accueil">Accueil</a></li>
@@ -575,66 +627,51 @@
 
     <!-- Accueil -->
     <section id="accueil" class="hero">
-        <div class="container hero-grid">
-            <div>
-                <div class="badge">Collège d'enseignement moyen secondaire public</div>
-                <h1>CEM ONCAD</h1>
-                <h2>« Former aujourd'hui les citoyens de demain »</h2>
-                <p>
-                    Le CEM ONCAD est un établissement public d'enseignement moyen secondaire situé à 
-                    ______________________ (ville / quartier).  
-                    Il accueille des élèves de la 6ᵉ à la 3ᵉ dans un cadre sécurisé, exigeant et bienveillant,
-                    favorisant la réussite de chacun.
-                </p>
-                <div class="hero-buttons">
-                    <a href="#admissions" class="btn btn-primary">Voir les modalités d'inscription</a>
-                    <a href="#vie-scolaire" class="btn btn-outline">Découvrir la vie scolaire</a>
+        <div class="container hero-content">
+            <img src="logo cem.png" alt="Logo CEM ONCAD" style="max-width:160px;margin-bottom:1rem;">
+            <div class="badge">Collège d'enseignement moyen secondaire public</div>
+            <h1>CEM ONCAD</h1>
+            <h2>« Former aujourd'hui les citoyens de demain »</h2>
+            <p>
+                Le CEM ONCAD est un établissement public d'enseignement moyen secondaire situé à 
+                Mbour.  
+                Il accueille des élèves de la 6ᵉ à la 3ᵉ dans un cadre sécurisé, exigeant et bienveillant,
+                favorisant la réussite de chacun.
+            </p>
+            <div class="hero-info">
+                <div>
+                    <strong>Parents & élèves</strong><br>
+                    Consultez les informations essentielles sur les enseignements, les activités et le suivi éducatif.
                 </div>
-                <div class="hero-info">
-                    <div>
-                        <strong>Parents & élèves</strong><br>
-                        Consultez les informations essentielles sur les enseignements, les activités et le suivi éducatif.
-                    </div>
-                    <div>
-                        <strong>Enseignants & partenaires</strong><br>
-                        Retrouvez la présentation de l'équipe pédagogique, des projets et des axes de travail du collège.
-                    </div>
+                <div>
+                    <strong>Enseignants & partenaires</strong><br>
+                    Retrouvez la présentation de l'équipe pédagogique, des projets et des axes de travail du collège.
                 </div>
             </div>
 
-            <div class="hero-card">
-                <h3>À la une</h3>
-                <div class="news-list">
-                    <div class="news-item">
-                        <h4>Rentrée scolaire 2024–2025</h4>
-                        <p>
-                            La rentrée est prévue le 2 octobre 2024. Les listes définitives des classes seront affichées
-                            au plus tard une semaine avant la rentrée.
-                        </p>
-                    </div>
-                    <div class="news-item">
-                        <h4>Projet « Collège vert »</h4>
-                        <p>
-                            Les élèves du club environnement lancent une campagne de sensibilisation au tri des déchets
-                            et à la protection des espaces verts du quartier.
-                        </p>
-                    </div>
-                    <div class="news-item">
-                        <h4>Journée d'orientation pour les 3ᵉ</h4>
-                        <p>
-                            Une journée d'information sur les lycées et les filières post-3ᵉ sera organisée
-                            en présence des conseillers d'orientation.
-                        </p>
-                    </div>
+            <div class="home-tabs">
+                <div class="home-tab">
+                    <span class="tag">Ressources</span>
+                    <h3>Ressources pédagogiques</h3>
+                    <ul>
+                        <li>Cours et supports de révision par matière.</li>
+                        <li>Emplois du temps et calendrier scolaire.</li>
+                        <li>Résultats d'examens et bulletins de notes.</li>
+                        <li>Conseils méthodologiques pour la réussite.</li>
+                        <li>Liens utiles vers les plateformes éducatives.</li>
+                    </ul>
                 </div>
-                <hr style="border:none;border-top:1px solid rgba(255,255,255,0.15);margin:0.9rem 0;">
-                <h3>Mot du Principal</h3>
-                <p>
-                    Chers parents, chers élèves,  
-                    Le CEM ONCAD a pour ambition d'offrir à chaque jeune un enseignement de qualité,
-                    exigeant et adapté, afin de lui permettre de construire un projet personnel solide.
-                    Ensemble, famille et école, nous accompagnons les élèves vers la réussite et la citoyenneté.
-                </p>
+                <div class="home-tab">
+                    <span class="tag">Clubs</span>
+                    <h3>Clubs & activités</h3>
+                    <ul>
+                        <li>Club scientifique et environnement.</li>
+                        <li>Club de lecture et d'expression écrite.</li>
+                        <li>Activités sportives (football, basket, athlétisme).</li>
+                        <li>Atelier informatique et initiation au numérique.</li>
+                        <li>Club culturel et artistique.</li>
+                    </ul>
+                </div>
             </div>
         </div>
     </section>
@@ -930,7 +967,7 @@
                 <div class="card contact-info">
                     <h3>Coordonnées du collège</h3>
                     <p><strong>CEM ONCAD</strong></p>
-                    <p>Adresse : ______________________ (ville / quartier, rue, numéro)</p>
+                    <p>Adresse : Mbour, Sénégal</p>
                     <p>Téléphone : +221 XX XXX XX XX (exemple)</p>
                     <p>Email : contact@cem-oncad.edu (exemple)</p>
                     <p style="margin-top:0.8rem;">

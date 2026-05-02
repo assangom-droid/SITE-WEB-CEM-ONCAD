@@ -4,3 +4,6 @@ dist/
 .env
 .DS_Store
 windsurf_deployment.yaml
+
+# Local Netlify folder
+.netlify
